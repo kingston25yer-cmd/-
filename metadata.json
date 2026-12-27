@@ -1,0 +1,6 @@
+{
+  "name": "بصيرتي | الإمام الحسين عليه السلام",
+  "description": "تطبيق روحاني هادئ وفخم يضم القرآن الكريم، الأدعية، الزيارات، التأملات، التسبيح، قيام الليل والمنبهات المحلية بهوية حسينية خضراء وذهبية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

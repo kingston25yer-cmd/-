@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-green: #0B3020;
+  --color-royal-green-deep: #071E14;
+  --color-royal-green-card: #0E3826;
+  --color-husseini-red: #8B1018;
+  --color-husseini-red-soft: #A81E27;
+  --color-gold: #C9A34A;
+  --color-gold-light: #DFC278;
+  --color-gold-muted: #9E7E36;
+  --color-velvet: #151515;
+  --color-ivory: #F5EFE1;
+  --color-ivory-muted: #D5CCB6;
+
+  --font-display: "Amiri", Georgia, serif;
+  --font-sans: "Tajawal", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: #071E14;
+  color: #F5EFE1;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: #071E14;
+  overflow-x: hidden;
+  font-feature-settings: "tnum" on;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic-script {
+  font-family: var(--font-display);
+  line-height: 2.15;
+  letter-spacing: 0;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Subtle luxury gold card frame and gentle illumination */
+.sanctuary-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(11, 48, 32, 0.86) 0%, rgba(7, 29, 19, 0.92) 100%);
+  border: 1px solid rgba(201, 163, 74, 0.34);
+  box-shadow:
+    0 10px 30px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(201, 163, 74, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.sanctuary-card-interactive {
+  position: relative;
+  background: linear-gradient(160deg, rgba(11, 48, 32, 0.88) 0%, rgba(8, 31, 21, 0.94) 100%);
+  border: 1px solid rgba(201, 163, 74, 0.32);
+  box-shadow:
+    0 8px 24px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(201, 163, 74, 0.14);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sanctuary-card-interactive:hover {
+  border-color: rgba(201, 163, 74, 0.65);
+  box-shadow:
+    0 14px 32px -12px rgba(0, 0, 0, 0.62),
+    0 0 22px -6px rgba(201, 163, 74, 0.18),
+    inset 0 1px 0 rgba(201, 163, 74, 0.28);
+  transform: translateY(-2px);
+}
+
+.sanctuary-card-interactive:active {
+  transform: scale(0.99);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 163, 74, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+.turban-blend {
+  mix-blend-mode: lighten;
+}
+
+.text-gold-glow {
+  text-shadow: 0 2px 18px rgba(201, 163, 74, 0.28);
+}
+
+/* Subtle breathing halo strictly for central emblem glow, respecting reduced motion */
+@keyframes gentleGlow {
+  0%, 100% {
+    opacity: 0.52;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.035);
+  }
+}
+
+.animate-gentle-glow {
+  animation: gentleGlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-glow {
+    animation: none;
+  }
+  .sanctuary-card-interactive:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom restrained scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071E14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 163, 74, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 163, 74, 0.6);
+}
